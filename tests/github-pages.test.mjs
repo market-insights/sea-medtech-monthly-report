@@ -14,3 +14,13 @@ test("exports the latest report dataset", async () => {
   );
   assert.equal(data.length, 81);
 });
+
+test("deploys the static export with the GitHub Pages actions", async () => {
+  const workflow = await readFile(
+    new URL("../.github/workflows/deploy-pages.yml", import.meta.url),
+    "utf8",
+  );
+  assert.match(workflow, /actions\/upload-pages-artifact@v3/);
+  assert.match(workflow, /actions\/deploy-pages@v4/);
+  assert.match(workflow, /npm run build:pages/);
+});
