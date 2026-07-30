@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 
 type Article = {
   article_id: string;
@@ -141,6 +142,7 @@ export default function Home() {
           <div className="brand"><span className="brand-mark">SEA</span> MedTech Intelligence</div>
           <div className="nav-links">
             <a href="#overview">Overview</a>
+            <Link href="/customer-analysis">Customer Analysis</Link>
             <a href="#customer-intelligence">Customer Intelligence</a>
             <a href="#packaging">Packaging Signals</a>
             <a href="#news">News by Country</a>

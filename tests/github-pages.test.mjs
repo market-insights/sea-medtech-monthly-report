@@ -15,6 +15,25 @@ test("exports the latest report dataset", async () => {
   assert.equal(data.length, 81);
 });
 
+test("exports the customer-analysis route and its evidence assets", async () => {
+  const html = await readFile(
+    new URL("../out/customer-analysis/index.html", import.meta.url),
+    "utf8",
+  );
+  const report = JSON.parse(
+    await readFile(new URL("../out/customer-analysis/report.json", import.meta.url), "utf8"),
+  );
+  const events = JSON.parse(
+    await readFile(new URL("../out/customer-analysis/events.json", import.meta.url), "utf8"),
+  );
+
+  assert.match(html, /Customer Analysis/);
+  assert.match(html, /Priority Actions/);
+  assert.equal(report.priority_actions.length, 10);
+  assert.equal(events.length, 240);
+  assert.equal(report.editorial_status, "draft");
+});
+
 test("deploys the static export with the GitHub Pages actions", async () => {
   const workflow = await readFile(
     new URL("../.github/workflows/deploy-pages.yml", import.meta.url),
