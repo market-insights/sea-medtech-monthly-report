@@ -30,18 +30,11 @@ type PriorityAction = {
   evidence_article_ids: string[];
 };
 
-type Theme = {
-  name: string;
-  summary: string;
-  evidence_article_ids: string[];
-};
-
 type Report = {
   editorial_status: "draft" | "approved";
   report_metadata: { coverage_period: string; source_evidence_count: number };
   executive_summary: string;
   priority_actions: PriorityAction[];
-  opportunity_themes: Theme[];
 };
 
 const roleLabels: Record<Event["customer_relevance"], string> = {
@@ -158,11 +151,6 @@ export default function CustomerAnalysisPage() {
             })}
           </div>
         </div>
-      </section>
-
-      <section className="content ca-themes">
-        <div className="section-heading"><div><p className="kicker">PATTERNS ACROSS ACCOUNTS</p><h2>Opportunity Themes</h2></div><p>Theme summaries are analytical framing; source links remain the decision record.</p></div>
-        <div className="ca-theme-grid">{(report?.opportunity_themes || []).map((theme) => <article key={theme.name}><h3>{theme.name}</h3><p>{theme.summary}</p><span>{theme.evidence_article_ids.length} linked sources</span></article>)}</div>
       </section>
 
       <section className="content ca-explorer" id="explorer">

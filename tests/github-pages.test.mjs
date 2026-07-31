@@ -38,6 +38,8 @@ test("exports the customer-analysis route and its evidence assets", async () => 
 
   assert.match(html, /Customer Analysis/);
   assert.match(html, /Priority Actions/);
+  assert.doesNotMatch(html, /Opportunity Themes/);
+  assert.doesNotMatch(html, /PATTERNS ACROSS ACCOUNTS/);
   assert.equal(report.priority_actions.length, 10);
   assert.equal(events.length, 240);
   assert.equal(report.editorial_status, "draft");
