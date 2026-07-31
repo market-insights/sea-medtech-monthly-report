@@ -143,7 +143,6 @@ export default function Home() {
           <div className="nav-links">
             <a href="#overview">Overview</a>
             <Link href="/customer-analysis">Customer Analysis</Link>
-            <a href="#customer-intelligence">Customer Intelligence</a>
             <a href="#packaging">Packaging Signals</a>
             <a href="#news">News by Country</a>
           </div>
@@ -206,75 +205,6 @@ export default function Home() {
               </button>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="customer-band" id="customer-intelligence">
-        <div className="content">
-          <div className="section-heading">
-            <div>
-              <p className="kicker">CUSTOMER & COMPETITOR BRIEFING</p>
-              <h2>客户动态成为本期主线</h2>
-            </div>
-            <p>DeepSeek逐篇分析 · 25篇输入 · 19篇建议纳入</p>
-          </div>
-
-          <div className="customer-metrics">
-            <div><strong>25</strong><span>聚焦文章完成分析</span></div>
-            <div><strong>19</strong><span>建议纳入月报</span></div>
-            <div><strong>11</strong><span>直接客户动态</span></div>
-            <div><strong>8</strong><span>明确竞争动态</span></div>
-          </div>
-
-          <div className="briefing-grid">
-            <article className="briefing-lead">
-              <p className="kicker">EXECUTIVE SUMMARY</p>
-              <h3>新品、FDA审批和产品安全事件最集中。</h3>
-              <p>
-                本期客户信号主要来自BD、J&J MedTech、Smith+Nephew、ResMed、
-                Terumo和Nipro。放宽地域硬门槛后，19篇入选文章中，产品与商业化占11篇；
-                制造与产能及融资并购与合作各3篇，渠道供应链2篇。东南亚相关性继续用于优先排序。
-              </p>
-              <div className="theme-bars" aria-label="入选文章主题分布">
-                <div><span>产品与商业化</span><i style={{ width: "58%" }} /><b>11</b></div>
-                <div><span>融资并购与合作</span><i style={{ width: "16%" }} /><b>3</b></div>
-                <div><span>制造与产能</span><i style={{ width: "16%" }} /><b>3</b></div>
-                <div><span>渠道与供应链</span><i style={{ width: "11%" }} /><b>2</b></div>
-              </div>
-            </article>
-
-            <div className="briefing-column">
-              <article className="brief-card customer-card">
-                <span>DIRECT CUSTOMERS</span>
-                <h3>客户重点动作</h3>
-                <ul>
-                  <li><b>BD</b> 韩国推出一次性数字膀胱镜；新加坡召回ChloraPrep。</li>
-                  <li><b>J&J MedTech</b> OTTAVA与THERMOCOOL平台取得FDA授权。</li>
-                  <li><b>Smith+Nephew</b> 发布LYNX产品并推进ASC商业战略。</li>
-                  <li><b>ResMed</b> 出售MatrixCare，Astral呼吸机出现供应压力。</li>
-                  <li><b>Terumo / Nipro</b> 分别出现召回与日本独家经销合作。</li>
-                </ul>
-              </article>
-              <article className="brief-card competitor-card">
-                <span>COMPETITIVE WATCH</span>
-                <h3>竞争压力</h3>
-                <ul>
-                  <li><b>Poly Medicure</b> 新建工厂、推出50多项新品并瞄准东南亚。</li>
-                  <li><b>ICU Medical</b> 投资5亿美元扩充北美IV溶液产能。</li>
-                  <li><b>Olympus</b> 获得ROBOPERA手术机器人的全球独家分销权。</li>
-                  <li><b>Medline</b> 扩建加州分销网络，同时面临FDA制造警告。</li>
-                  <li><b>Alcon × RxSight</b> 强化高端IOL组合，对Aurolab形成压力。</li>
-                  <li><b>Medtronic / Boston Scientific</b> 召回事件带来客户替代机会。</li>
-                </ul>
-              </article>
-            </div>
-          </div>
-
-          <aside className="packaging-callout">
-            <div><span>HIGHEST PACKAGING SIGNAL</span><strong>BD ChloraPrep召回</strong></div>
-            <p>潜在包装破损直接影响无菌性，是本期最明确的无菌屏障质量案例。</p>
-            <a href="#news">查看入选文章 ↓</a>
-          </aside>
         </div>
       </section>
 

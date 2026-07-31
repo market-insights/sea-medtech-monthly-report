@@ -99,45 +99,6 @@ button, input, select { font: inherit; }
 .market-list button:hover span { color: var(--teal); }
 .market-list b { color: var(--coral); }
 
-.customer-band { background: #e9e4d8; border-top: 1px solid var(--line); }
-.customer-metrics {
-  display: grid; grid-template-columns: repeat(4, 1fr);
-  background: var(--forest); color: white; margin-bottom: 24px;
-}
-.customer-metrics > div { padding: 24px 28px; border-right: 1px solid rgba(255,255,255,.16); }
-.customer-metrics > div:last-child { border: 0; }
-.customer-metrics strong { display: block; font-size: 38px; line-height: 1; color: #8dd3c5; }
-.customer-metrics span { display: block; margin-top: 8px; font-size: 12px; color: rgba(255,255,255,.62); }
-.briefing-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 24px; }
-.briefing-lead { background: var(--white); border: 1px solid var(--line); padding: 40px; }
-.briefing-lead h3 { margin: 18px 0 12px; font-size: 30px; line-height: 1.2; letter-spacing: -.035em; }
-.briefing-lead > p:not(.kicker) { color: var(--muted); line-height: 1.8; }
-.theme-bars { display: grid; gap: 13px; margin-top: 32px; }
-.theme-bars > div {
-  display: grid; grid-template-columns: 130px 1fr 24px; gap: 12px; align-items: center;
-  color: var(--muted); font-size: 12px;
-}
-.theme-bars i { height: 8px; background: linear-gradient(90deg, var(--teal), #79bbae); min-width: 7px; }
-.theme-bars b { color: var(--forest); text-align: right; }
-.briefing-column { display: grid; grid-template-rows: 1fr 1fr; gap: 16px; }
-.brief-card { padding: 28px; color: white; }
-.brief-card > span { font-family: var(--font-geist-mono); font-size: 9px; letter-spacing: .14em; color: #8dd3c5; }
-.brief-card h3 { margin: 8px 0 14px; font-size: 21px; }
-.brief-card ul { margin: 0; padding-left: 18px; color: rgba(255,255,255,.72); font-size: 12px; line-height: 1.65; }
-.brief-card li + li { margin-top: 7px; }
-.brief-card b { color: white; }
-.customer-card { background: #174439; }
-.competitor-card { background: #263d37; border-left: 4px solid var(--coral); }
-.packaging-callout {
-  margin-top: 24px; display: grid; grid-template-columns: 1fr 1.4fr auto;
-  gap: 28px; align-items: center; padding: 22px 26px;
-  background: #fff7e7; border: 1px solid #dfc98f;
-}
-.packaging-callout span { display: block; font-family: var(--font-geist-mono); font-size: 9px; letter-spacing: .12em; color: #9a6a24; }
-.packaging-callout strong { display: block; margin-top: 4px; font-size: 17px; }
-.packaging-callout p { margin: 0; color: #725f3c; font-size: 13px; }
-.packaging-callout a { color: var(--teal); font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; }
-
 .packaging-band { background: var(--forest); color: var(--white); }
 .section-heading.light .kicker { color: #8dd3c5; }
 .section-heading.light > p { color: rgba(255,255,255,.55); }
@@ -200,7 +161,6 @@ footer strong, footer a { color: white; }
   .metrics { grid-template-columns: repeat(2, 1fr); }
   .metric { border-bottom: 1px solid var(--line); }
   .insight-grid { grid-template-columns: 1fr; }
-  .briefing-grid { grid-template-columns: 1fr; }
   .signal-grid { grid-template-columns: 1fr 1fr; }
   .ca-hero-inner { grid-template-columns: 1fr; gap: 35px; padding-top: 76px; }
   .ca-theme-grid { grid-template-columns: repeat(2, 1fr); }
@@ -214,10 +174,6 @@ footer strong, footer a { color: white; }
   .hero-content { padding: 60px 18px 70px; }
   .hero h1 { font-size: 45px; }
   .metrics { grid-template-columns: 1fr 1fr; }
-  .customer-metrics { grid-template-columns: 1fr 1fr; }
-  .customer-metrics > div:nth-child(2) { border-right: 0; }
-  .packaging-callout { grid-template-columns: 1fr; gap: 12px; }
-  .theme-bars > div { grid-template-columns: 112px 1fr 20px; }
   .metric { padding: 20px; }
   .signal-grid { grid-template-columns: 1fr; }
   .ca-hero-inner { padding: 62px 18px 70px; }.ca-metrics { grid-template-columns: 1fr 1fr; }.ca-metrics div { border-bottom: 1px solid var(--line); }.ca-action-grid, .ca-theme-grid { grid-template-columns: 1fr; }.ca-filters { grid-template-columns: 1fr; }.ca-filters label, .ca-filters .ca-search { grid-column: auto; border-right: 0; border-bottom: 1px solid var(--line); }.ca-event { grid-template-columns: 1fr; gap: 11px; }.ca-event > a { align-self: start; }

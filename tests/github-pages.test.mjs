@@ -15,6 +15,15 @@ test("exports the latest report dataset", async () => {
   assert.equal(data.length, 81);
 });
 
+test("omits the superseded customer and competitor briefing from the homepage", async () => {
+  const html = await readFile(new URL("../out/index.html", import.meta.url), "utf8");
+
+  assert.doesNotMatch(html, /客户动态成为本期主线/);
+  assert.doesNotMatch(html, /客户重点动作/);
+  assert.doesNotMatch(html, /竞争压力/);
+  assert.doesNotMatch(html, /customer-intelligence/);
+});
+
 test("exports the customer-analysis route and its evidence assets", async () => {
   const html = await readFile(
     new URL("../out/customer-analysis/index.html", import.meta.url),
