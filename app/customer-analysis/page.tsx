@@ -43,6 +43,20 @@ const roleLabels: Record<Event["customer_relevance"], string> = {
   industry_only: "Industry context",
 };
 
+const eventCategoryLabels: Record<string, string> = {
+  "产品与商业化": "Product commercialization",
+  "出口与海外认证": "Export & international certification",
+  "融资并购与合作": "Financing, M&A & partnerships",
+  "渠道与供应链": "Channel & supply chain",
+  "制造与产能": "Manufacturing & capacity",
+  "市场与政策": "Market & policy",
+  "其他": "Other",
+};
+
+function categoryLabel(value: string) {
+  return eventCategoryLabels[value] || value;
+}
+
 function dateLabel(value: string) {
   const date = new Date(value);
   return Number.isNaN(date.valueOf())
@@ -159,11 +173,11 @@ export default function CustomerAnalysisPage() {
           <label><span>Company</span><select value={company} onChange={(event) => setCompany(event.target.value)}>{companies.map((item) => <option key={item}>{item}</option>)}</select></label>
           <label><span>Year</span><select value={year} onChange={(event) => setYear(event.target.value)}>{years.map((item) => <option key={item}>{item}</option>)}</select></label>
           <label><span>Role</span><select value={role} onChange={(event) => setRole(event.target.value)}><option>All roles</option><option value="direct_customer">Customer</option><option value="competitor">Competitor</option><option value="industry_only">Industry context</option></select></label>
-          <label><span>Event type</span><select value={category} onChange={(event) => setCategory(event.target.value)}>{categories.map((item) => <option key={item}>{item}</option>)}</select></label>
+          <label><span>Event type</span><select value={category} onChange={(event) => setCategory(event.target.value)}>{categories.map((item) => <option key={item} value={item}>{categoryLabel(item)}</option>)}</select></label>
           <label><span>Importance</span><select value={importance} onChange={(event) => setImportance(event.target.value)}><option>All importance levels</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
           <label className="ca-search"><span>Search</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Company, product, or event…" /></label>
         </div>
-        <div className="ca-event-list">{filteredEvents.map((item) => <article className="ca-event" key={item.article_id}><div><span className="ca-date">{dateLabel(item.published_date)}</span><span className={`ca-role ${item.customer_relevance}`}>{roleLabels[item.customer_relevance]}</span></div><div><p>{item.organization}</p><h3>{item.title}</h3><div className="ca-event-meta"><span>{item.primary_category}</span><span>R {item.relevance_score}/20</span>{item.packaging_relevance_score > 0 && <span>P {item.packaging_relevance_score}/5</span>}</div></div><a href={item.url} target="_blank" rel="noreferrer">View source ↗</a></article>)}{!filteredEvents.length && <div className="empty">No source-linked events match this selection.</div>}</div>
+        <div className="ca-event-list">{filteredEvents.map((item) => <article className="ca-event" key={item.article_id}><div><span className="ca-date">{dateLabel(item.published_date)}</span><span className={`ca-role ${item.customer_relevance}`}>{roleLabels[item.customer_relevance]}</span></div><div><p>{item.organization}</p><h3>{item.title}</h3><div className="ca-event-meta"><span>{categoryLabel(item.primary_category)}</span><span>R {item.relevance_score}/20</span>{item.packaging_relevance_score > 0 && <span>P {item.packaging_relevance_score}/5</span>}</div></div><a href={item.url} target="_blank" rel="noreferrer">View source ↗</a></article>)}{!filteredEvents.length && <div className="empty">No source-linked events match this selection.</div>}</div>
       </section>
 
       <footer><div><strong>SEA MedTech Intelligence</strong><br />Customer analysis · source-linked evidence</div><p>AI-assisted draft. Verify commercial decisions against the linked source.</p><a href="#overview">Back to top ↑</a></footer>

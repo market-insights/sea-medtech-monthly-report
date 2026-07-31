@@ -45,6 +45,17 @@ test("exports the customer-analysis route and its evidence assets", async () => 
   assert.equal(report.editorial_status, "draft");
 });
 
+test("uses English labels for customer-analysis event categories", async () => {
+  const source = await readFile(
+    new URL("../app/customer-analysis/page.tsx", import.meta.url),
+    "utf8",
+  );
+
+  assert.match(source, /Product commercialization/);
+  assert.match(source, /Manufacturing & capacity/);
+  assert.match(source, /Financing, M&A & partnerships/);
+});
+
 test("deploys the static export with the GitHub Pages actions", async () => {
   const workflow = await readFile(
     new URL("../.github/workflows/deploy-pages.yml", import.meta.url),
