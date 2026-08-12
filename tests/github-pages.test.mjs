@@ -8,11 +8,21 @@ test("exports the report under the GitHub Pages project path", async () => {
   assert.match(html, /Southeast Asia Medical Device Monthly Report/);
 });
 
-test("exports the latest report dataset", async () => {
+test("exports the July 2026 monthly-report dataset", async () => {
   const data = JSON.parse(
     await readFile(new URL("../out/report-data.json", import.meta.url), "utf8"),
   );
-  assert.equal(data.length, 81);
+  assert.equal(data.length, 107);
+  assert.ok(data.every((article) => article.include_in_monthly_report === true));
+});
+
+test("uses the Overview area as a July Monthly Report entry point", async () => {
+  const source = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
+
+  assert.match(source, /Monthly Report/);
+  assert.match(source, /July 2026/);
+  assert.match(source, /id="july-2026"/);
+  assert.doesNotMatch(source, /TOP 20客户及其核心竞品/);
 });
 
 test("omits the superseded customer and competitor briefing from the homepage", async () => {

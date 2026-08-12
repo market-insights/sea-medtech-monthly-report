@@ -16,6 +16,7 @@ type Article = {
   one_sentence_takeaway: string;
   why_it_matters: string;
   relevance_score: number;
+  importance_level: string;
   packaging_relevance_score: number;
   packaging_relevance: string;
   packaging_relevance_reason: string;
@@ -44,25 +45,22 @@ const countryLabel: Record<string, string> = {
   Philippines: "菲律宾",
 };
 
-const categoryOrder = [
-  "制造与产能",
-  "出口与海外认证",
-  "融资并购与合作",
-  "渠道与供应链",
-  "产品与商业化",
-  "市场与政策",
-  "其他",
-];
+const categoryLabel: Record<string, string> = {
+  product_approval_launch: "产品获批与上市",
+  clinical_registration_progress: "临床与注册进展",
+  overseas_market_access: "出口与海外准入",
+  commercialization_channels: "商业化与渠道",
+  financing_ma_strategic_cooperation: "融资、并购与合作",
+  manufacturing_capacity_supply_chain: "制造、产能与供应链",
+  sales_scale_market_size: "销售规模与市场",
+  packaging_sterile_supply_opportunity: "包装与无菌供应链机会",
+  other: "其他",
+};
+
+const categoryOrder = Object.keys(categoryLabel);
 
 function normalizedCategory(article: Article) {
-  if (categoryOrder.includes(article.primary_category)) return article.primary_category;
-  if (article.primary_category === "采购与中标") return "渠道与供应链";
-  if (article.primary_category === "包装相关") {
-    return /\bISO\b|standard|regulation|policy/i.test(article.title)
-      ? "市场与政策"
-      : "产品与商业化";
-  }
-  return "其他";
+  return categoryOrder.includes(article.primary_category) ? article.primary_category : "other";
 }
 
 function articleCountry(article: Article) {
@@ -124,16 +122,8 @@ export default function Home() {
     [articles],
   );
 
-  const countryCounts = useMemo(() => {
-    const counts: Record<string, number> = {};
-    for (const item of articles) {
-      for (const name of articleCountry(item)) counts[name] = (counts[name] || 0) + 1;
-    }
-    return counts;
-  }, [articles]);
-
-  const packagingCount = articles.filter((item) => item.packaging_relevance_score >= 3).length;
-  const highPriority = articles.filter((item) => item.relevance_score >= 16).length;
+  const packagingCount = articles.filter((item) => item.packaging_relevance === "high").length;
+  const highPriority = articles.filter((item) => item.importance_level === "high").length;
 
   return (
     <main>
@@ -141,7 +131,7 @@ export default function Home() {
         <nav className="topbar">
           <div className="brand"><span className="brand-mark">SEA</span> MedTech Intelligence</div>
           <div className="nav-links">
-            <a href="#overview">Overview</a>
+            <a href="#overview">Monthly Report</a>
             <Link href="/customer-analysis">Customer Analysis</Link>
             <a href="#packaging">Packaging Signals</a>
             <a href="#news">News by Country</a>
@@ -149,19 +139,19 @@ export default function Home() {
         </nav>
         <div className="hero-content">
           <div>
-            <p className="eyebrow">JULY 2026 · CUSTOMER & COMPETITOR INTELLIGENCE</p>
+            <p className="eyebrow">JULY 2026 · MONTHLY REPORT</p>
             <h1>Southeast Asia<br />Medical Device Monthly Report</h1>
             <p className="hero-copy">
-              面向医疗包装业务的客户与竞争情报。重点追踪TOP 20客户及其核心竞品的
-              产品商业化、制造产能、并购合作、渠道供应链与包装需求信号。
+              面向医疗包装业务的东南亚医疗器械月度情报，覆盖产品获批、注册临床、
+              商业化、产能、出口、融资合作及包装供应链信号。
             </p>
           </div>
           <div className="issue-card">
             <span className="issue-label">CURRENT EDITION</span>
-            <strong>July 01–27, 2026</strong>
+            <strong>July 09–31, 2026</strong>
             <span>DeepSeek analyzed · Source-linked</span>
             <div className="edition-rule" />
-            <span>25 focused articles · 14 selected</span>
+            <span>253 candidates · 107 selected</span>
           </div>
         </div>
       </header>
@@ -169,43 +159,30 @@ export default function Home() {
       <section className="content" id="overview">
         <div className="section-heading">
           <div>
-            <p className="kicker">REPORT AT A GLANCE</p>
-            <h2>本月情报概览</h2>
+            <p className="kicker">MONTHLY REPORT</p>
+            <h2>Monthly Report</h2>
           </div>
-          <p>所有数字均来自成功抓取并通过结构校验的文章。</p>
+          <p>选择一个月份，打开完整的国家、主题与包装机会分析。</p>
         </div>
-        <div className="metrics">
-          <div className="metric"><span>01</span><strong>501</strong><p>七月原始文章</p></div>
-          <div className="metric"><span>02</span><strong>449</strong><p>DeepSeek分析完成</p></div>
-          <div className="metric accent"><span>03</span><strong>{articles.length || 63}</strong><p>纳入月报</p></div>
-          <div className="metric"><span>04</span><strong>{highPriority || 24}</strong><p>高优先级事件</p></div>
-          <div className="metric"><span>05</span><strong>{packagingCount || 12}</strong><p>强包装信号</p></div>
-        </div>
-
-        <div className="insight-grid">
-          <article className="editorial-note">
-            <p className="kicker">EXECUTIVE VIEW</p>
-            <h2>采购信息量显著增加，<br />但机会价值需要分层判断。</h2>
-            <p>
-              本期数据以菲律宾政府医疗采购为主。模型严格区分招标邀请与正式中标，
-              普通设备采购不会因官方来源自动进入高优先级。包装侧重点关注无菌耗材、
-              灭菌兼容性、无菌屏障与 ISO 11607 等可验证信号。
-            </p>
-            <div className="note-line">
-              <strong>Coverage note</strong>
-              <span>未抓取成功不等于该市场没有事件；越南采购平台等来源仍存在访问限制。</span>
-            </div>
-          </article>
-          <div className="market-list">
-            <p className="kicker">COUNTRY COVERAGE</p>
-            {countries.slice(1).map((name) => (
-              <button key={name} onClick={() => { setCountry(name); document.getElementById("news")?.scrollIntoView(); }}>
-                <span>{countryLabel[name] || name}</span>
-                <b>{countryCounts[name] || 0}</b>
-              </button>
-            ))}
+        <article className="editorial-note" id="july-2026">
+          <p className="kicker">JULY 2026</p>
+          <h2>东南亚医疗器械<br />月度报告</h2>
+          <p>
+            253篇候选新闻已完成 DeepSeek 单篇分析，107篇进入本期月报。
+            打开本期报告，查看医疗器械、耗材、注册、商业化及包装机会的完整筛选结果。
+          </p>
+          <div className="metrics">
+            <div className="metric"><span>01</span><strong>253</strong><p>候选新闻</p></div>
+            <div className="metric accent"><span>02</span><strong>{articles.length || 107}</strong><p>纳入月报</p></div>
+            <div className="metric"><span>03</span><strong>{highPriority || 14}</strong><p>高优先级事件</p></div>
+            <div className="metric"><span>04</span><strong>{packagingCount || 8}</strong><p>强包装信号</p></div>
           </div>
-        </div>
+          <div className="note-line">
+            <strong>Open July report</strong>
+            <a href="#packaging">查看包装机会</a>
+            <a href="#news">查看全部新闻</a>
+          </div>
+        </article>
       </section>
 
       <section className="packaging-band" id="packaging">
@@ -275,7 +252,7 @@ export default function Home() {
               <div className="news-body">
                 <div className="news-meta">
                   <span>{articleCountry(item).map((name) => countryLabel[name] || name).join(" / ")}</span>
-                  <span>{item.primary_category}</span>
+                  <span>{categoryLabel[item.primary_category] || categoryLabel.other}</span>
                   <span>R {item.relevance_score}/20</span>
                   {item.packaging_relevance_score > 0 && <span className="pack-tag">P {item.packaging_relevance_score}/5</span>}
                 </div>
